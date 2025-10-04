@@ -28,6 +28,6 @@ users = [
 async def func(user_id: int, info: UserUpdate) -> User:
     for i in range(1, len(users) + 1):
         if users[i].id == user_id:
-            users[i] == User(id=user_id, name=UserUpdate.name, age=UserUpdate.age)
+            users[i] == User(id=user_id, name=info.name, age=info.age)
             return users[i]
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
